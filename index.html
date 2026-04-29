@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+
+body{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+    width:100%;
+    max-width:1100px;
+}
+
+.form{
+    width:40%;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.preview{
+    width:60%;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.resume h2{
+    color:#667eea;
+}
+
+.section{
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="form">
+<h2>Enter Details</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+
+<textarea id="summary" placeholder="Profile Summary"></textarea>
+<textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+<textarea id="education" placeholder="Education"></textarea>
+<textarea id="experience" placeholder="Experience"></textarea>
+
+<button onclick="generateResume()">Generate Resume</button>
+<button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview" id="resume">
+
+<div class="resume">
+<h2 id="rname">Your Name</h2>
+<p id="rcontact">Email | Phone</p>
+
+<div class="section">
+<h3>Summary</h3>
+<p id="rsummary"></p>
+</div>
+
+<div class="section">
+<h3>Skills</h3>
+<p id="rskills"></p>
+</div>
+
+<div class="section">
+<h3>Education</h3>
+<p id="reducation"></p>
+</div>
+
+<div class="section">
+<h3>Experience</h3>
+<p id="rexperience"></p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateResume(){
+
+    // GET VALUES (correct way)
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let summary = document.getElementById("summary").value;
+    let skills = document.getElementById("skills").value;
+    let education = document.getElementById("education").value;
+    let experience = document.getElementById("experience").value;
+
+    // SET VALUES (correct way)
+    document.getElementById("rname").innerText = name || "Your Name";
+    document.getElementById("rcontact").innerText = (email + " | " + phone) || "Email | Phone";
+    document.getElementById("rsummary").innerText = summary;
+    document.getElementById("rskills").innerText = skills;
+    document.getElementById("reducation").innerText = education;
+    document.getElementById("rexperience").innerText = experience;
+}
+
+function downloadPDF(){
+    let element = document.getElementById("resume");
+    html2pdf().from(element).save("resume.pdf");
+}
+
+</script>
+
+</body>
+</html>
